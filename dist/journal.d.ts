@@ -62,5 +62,11 @@ export declare const initJournal: {
         };
     };
 };
+/**
+ * Frees the workflows `journal` registered, so a later compose of the same `initJournal()` may
+ * register them again. The Dot journal unit calls it when its app is disposed: a dev server boots
+ * the next app on the same cached `initJournal()`. Not exported from the package.
+ */
+export declare function releaseWorkflows(journal: object): void;
 export {};
 //# sourceMappingURL=journal.d.ts.map

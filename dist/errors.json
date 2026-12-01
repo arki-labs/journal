@@ -132,7 +132,7 @@
     "what": "A feature supplied an invalid Journal contribution.",
     "fix": "Declare a feature's reactions with journalHandlers(core, { effects, taps, workflows }) in .usecases(...), and its projections with journalProjections(...) in .infra(...), both from",
     "verify": "bun run test -- src/dot-feature.test.ts",
-    "source": "src/dot.ts:97"
+    "source": "src/dot.ts:98"
   },
   {
     "code": "journal.conflict",

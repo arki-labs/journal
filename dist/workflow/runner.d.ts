@@ -227,13 +227,14 @@ export declare function createWorkflows<Meta extends StandardSchemaV1<unknown, R
         readonly run: WorkflowCommandRunner<Meta, Tx>;
         readonly commandContext: CommandContext<SchemaOutput<Meta>, Tx, AnyEventDef>;
     }, Returned>) => import("./define.js").TaskDef<Input, N, Declared, import("./run-types.js").StarterOf<Meta, Tx, Input>, Returned>;
-    register: (declared: readonly WorkflowDef[], meta: SchemaInput<Meta>) => {
+    register: (declared: readonly WorkflowDef[], meta: SchemaInput<Meta>, owner: object) => {
         effects: import("../types.js").Effect<SchemaOutput<Meta>, AppDb, {}>[];
         steps: import("../types.js").Projection<SchemaOutput<Meta>, Tx>;
         eventStarts: EventStart<SchemaInput<Meta>, SchemaOutput<Meta>, Tx>[];
         /** Gives `startAndWait` the composed journal's `run`. `compose` calls it once the journal exists. */
         bindRun: (run: Journal<Meta, Tx, AppDb>['run']) => void;
     };
+    release: (owner: object) => void;
     started: Map<string, WorkflowDef>;
     stepHooks: {
         point: import("../hooks.js").HookPoint<StepHookContext>;
